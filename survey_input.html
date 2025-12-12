@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アンケートでポイントGET - ののいちポイ活</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f4f7;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0; 
+            min-height: 100vh; 
+            box-sizing: border-box;
+        }
+        h1 {
+            color: #007bff;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+        .container {
+            width: 90%;
+            max-width: 800px;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        /* アンケートリストのスタイル */
+        .survey-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        h2 {
+            border-bottom: 2px solid #B3CCFF; 
+            padding-bottom: 5px;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            font-size: 20px;
+            color: #444;
+        }
+        .survey-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+        /* アンカーリンクで飛んできたときの強調表示用スタイル */
+        .survey-item:target {
+             border: 2px solid #ff6600; 
+             background-color: #fff8e1;
+             box-shadow: 0 0 10px rgba(255, 102, 0, 0.5);
+        }
+        .survey-item:hover {
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        /* aタグのスタイルは残し、リンクとしては機能させない */
+        .survey-item a {
+            text-decoration: none;
+            color: #444;
+            font-weight: bold;
+            flex-grow: 1;
+            font-size: 16px;
+            /* ★★★ 修正箇所: クリック無効化とカーソル変更 ★★★ */
+            pointer-events: none; /* クリックイベントを無効化 */
+            cursor: default; /* カーソルをデフォルトに戻す */
+        }
+        .survey-item .points {
+            color: #f59e0b;
+            font-weight: bold;
+            margin-left: 20px;
+            flex-shrink: 0;
+            font-size: 18px;
+        }
+        .survey-item button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background-color 0.2s;
+        }
+        .survey-item button:hover {
+            background-color: #218838;
+        }
+
+        /* ポイントコード入力エリアのスタイル */
+        .code-input-section {
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #eaf0f6;
+            text-align: center;
+        }
+        .code-input-section input[type="text"] {
+            padding: 10px;
+            border: 2px solid #007bff;
+            border-radius: 5px;
+            width: 250px;
+            margin-right: 10px;
+            font-size: 16px;
+            box-sizing: border-box;
+            max-width: 70%; 
+        }
+        .code-input-section button {
+            background-color: #ff6600;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.2s;
+        }
+        .code-input-section button:hover {
+            background-color: #cc5200;
+        }
+        #message {
+            margin-top: 15px;
+            font-weight: bold;
+            min-height: 20px; 
+        }
+        .back-link {
+            display: block;
+            margin-top: 30px;
+            text-decoration: none;
+            color: #6c757d;
+        }
+        /* スマホ対応 */
+        @media (max-width: 600px) {
+            .code-input-section input[type="text"] {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 10px;
+                max-width: 100%;
+            }
+            .code-input-section button {
+                width: 100%;
+            }
+            .survey-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .survey-item .points {
+                margin-left: 0;
+                margin-top: 5px;
+            }
+            .survey-item button {
+                width: 100%;
+                margin-left: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>アンケートでポイントGET</h1>
+    <div class="container">
+        
+        <h2>実施中のアンケート一覧</h2>
+        <ul class="survey-list">
+            
+            <li class="survey-item" id="SURVEYA2025">
+                <a href="#">
+                    野々市市公共交通利用に関する調査
+                </a>
+                <span class="points">150pt</span>
+                <button onclick="openSurveyLink('https://forms.office.com/r/7EAN4mu1qY')">回答する</button>
+            </li>
+            
+            <li class="survey-item" id="NONOFOOD2025">
+                <a href="#">
+                    地域飲食店の満足度アンケート
+                </a>
+                <span class="points">100pt</span>
+                <button onclick="openSurveyLink('https://forms.office.com/r/aujk3aG2fc')">回答する</button>
+            </li>
+            
+             <li class="survey-item" id="NONOCULTURE2025">
+                <a href="#">
+                    生涯学習・文化活動に関する意識調査
+                </a>
+                <span class="points">50pt</span>
+                <button onclick="openSurveyLink('https://forms.office.com/r/R1aHLvf73q')">回答する</button>
+            </li>
+
+            <li class="survey-item" id="N0BABYN0">
+                <a href="#">
+                    子育て支援策に関するニーズ調査
+                </a>
+                <span class="points">80pt</span>
+                <button onclick="openSurveyLink('https://forms.office.com/r/ysYeU1h8jQ')">回答する</button>
+            </li>
+            
+            <li class="survey-item" id="Non0IveNtS">
+                <a href="#">
+                    地域イベントへの参加意向アンケート
+                </a>
+                <span class="points">40pt</span>
+                <button onclick="openSurveyLink('https://forms.office.com/r/YUXrMhvydH')">回答する</button>
+            </li>
+            
+             <li class="survey-item" id="FaC1l1tYNOno">
+                <a href="#">
+                    市の施設利用に関する満足度調査
+                </a>
+                <span class="points">60pt</span>
+                <button onclick="openSurveyLink('https://forms.office.com/r/k9ZXVGW5a9')">回答する</button>
+            </li>
+
+             <li class="survey-item" id="N0EnV1R0nMentN0">
+                <a href="#">
+                    環境保全意識とごみ削減に関する調査
+                </a>
+                <span class="points">120pt</span>
+                <button onclick="openSurveyLink('https://forms.office.com/r/8jYHZB6vrF')">回答する</button>
+            </li>
+            
+             <li class="survey-item" id="N0noNOCh4rmP01nT">
+                <a href="#">
+                    野々市市観光資源の魅力度アンケート
+                </a>
+                <span class="points">90pt</span>
+                <button onclick="openSurveyLink('https://forms.office.com/r/ZUakYnGayG')">回答する</button>
+            </li>
+        </ul>
+
+        <h2>ポイント付与コードの入力</h2>
+        <div class="code-input-section">
+            <p>アンケート回答後、表示される**付与コード**をここに入力してください。</p>
+            <input type="text" id="point-code-input" placeholder="コードを入力">
+            <button onclick="redeemCode()">ポイント獲得</button>
+            <div id="message"></div>
+        </div>
+
+    </div>
+    <a href="index.html" class="back-link">← メインページに戻る</a>
+
+    <script>
+        const POINTS_KEY = 'nonoichiPoints';
+        const REDEEMED_CODES_KEY = 'redeemedCodes'; 
+        const MESSAGE_DISPLAY = document.getElementById('message');
+
+        // ★★★ 企業連携のポイント付与コードを管理するデータベース代わり ★★★
+        const VALID_CODES = {
+            "SURVEYA2025": 150, // 野々市市公共交通利用に関する調査のコード
+            "NONOFOOD2025": 100, 
+            "NONOCULTURE2025": 50, 
+            "TESTCODE50": 50, // 予備のテストコード
+            "N0BABYN0": 80, 
+            "Non0IveNtS": 40,
+            "FaC1l1tYNOno": 60,
+            "N0EnV1R0nMentN0": 120,
+            "N0noNOCh4rmP01nT": 90,
+        };
+
+        function getPoints() {
+            const savedPoints = localStorage.getItem(POINTS_KEY);
+            return savedPoints !== null ? parseInt(savedPoints, 10) : 0;
+        }
+
+        function setPoints(points) {
+            localStorage.setItem(POINTS_KEY, points);
+            // メインページのポイント表示も更新
+            if (window.opener && window.opener.document.getElementById('current-points-display')) {
+                 window.opener.document.getElementById('current-points-display').textContent = `ポイント数 💰 ${points}`;
+            }
+        }
+
+        function getRedeemedCodes() {
+            const codes = localStorage.getItem(REDEEMED_CODES_KEY);
+            return codes ? Array.from(new Set(JSON.parse(codes))) : [];
+        }
+
+        function setRedeemedCodes(codes) {
+            localStorage.setItem(REDEEMED_CODES_KEY, JSON.stringify(codes));
+        }
+        
+        // 「回答する」ボタンを押したときの処理
+        function openSurveyLink(surveyUrl) {
+            
+            // ユーザーにコード入力の指示を出すメッセージを表示
+            MESSAGE_DISPLAY.style.color = 'blue';
+            MESSAGE_DISPLAY.innerHTML = 'アンケート回答後、表示される**コード**をコピーして下の入力欄に入れてください。';
+            
+            // 新しいタブでアンケートURLを開く
+            window.open(surveyUrl, '_blank');
+        }
+
+
+        // ポイント付与コードの認証とポイント付与
+        function redeemCode() {
+            const inputElement = document.getElementById('point-code-input');
+            const code = inputElement.value.trim().toUpperCase();
+            
+            if (!code) {
+                MESSAGE_DISPLAY.style.color = 'red';
+                MESSAGE_DISPLAY.textContent = "コードを入力してください。";
+                return;
+            }
+
+            const redeemedCodes = getRedeemedCodes();
+
+            if (redeemedCodes.includes(code)) {
+                MESSAGE_DISPLAY.style.color = 'orange';
+                MESSAGE_DISPLAY.textContent = "このコードは既に使用済みです。";
+                inputElement.value = '';
+                return;
+            }
+
+            if (VALID_CODES.hasOwnProperty(code)) {
+                const pointsToAward = VALID_CODES[code];
+                const currentPoints = getPoints();
+                const newPoints = currentPoints + pointsToAward;
+
+                // 1. ポイント付与
+                setPoints(newPoints);
+
+                // 2. コードを既に使用済みリストに追加
+                redeemedCodes.push(code);
+                setRedeemedCodes(redeemedCodes);
+
+                // 3. 成功メッセージ表示
+                MESSAGE_DISPLAY.style.color = 'green';
+                MESSAGE_DISPLAY.innerHTML = `🎉 ${pointsToAward}ポイントを獲得しました！ (合計: ${newPoints}pt)`;
+                inputElement.value = ''; // 入力欄をクリア
+            } else {
+                MESSAGE_DISPLAY.style.color = 'red';
+                MESSAGE_DISPLAY.textContent = "無効なコードです。コードを確認してください。";
+                inputElement.value = '';
+            }
+        }
+        
+        // URLのアンカー（#ID）に基づいて要素をスクロール＆強調表示する
+        window.onload = function() {
+            if (window.location.hash) {
+                const targetId = window.location.hash.substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                    // 強調表示（:target CSSが適用されます）
+                }
+            }
+        };
+    </script>
+</body>
+</html>
